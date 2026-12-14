@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Collection - Hayafilm</title>
+    <style>
+        :root {
+            --poster-width: 280px;
+            --poster-aspect-ratio: 2 / 3;
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+            --shadow-normal: 0 8px 20px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 16px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #0f0f12;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 30px 15px;
+        }
+
+        /* Search Section */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 30px auto;
+            text-align: center;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px;
+            font-size: 1rem;
+            color: #ffffff;
+            background-color: #1a1a24;
+            border: 2px solid #2a2a3a;
+            border-radius: 25px;
+            outline: none;
+            transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .search-input::placeholder {
+            color: #888899;
+        }
+
+        .search-input:focus {
+            border-color: #e50914;
+            box-shadow: 0 0 10px rgba(229, 9, 20, 0.4);
+        }
+
+        /* Movie Grid Layout */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(var(--poster-width), 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+            justify-items: center;
+        }
+
+        /* Movie Card Link Wrapper */
+        .movie-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            max-width: var(--poster-width);
+            aspect-ratio: var(--poster-aspect-ratio);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            text-decoration: none;
+            box-shadow: var(--shadow-normal);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .movie-card.hidden {
+            display: none;
+        }
+
+        .movie-card:hover,
+        .movie-card:focus-visible {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            outline: none;
+        }
+
+        /* Poster Image Styling */
+        .movie-card img {
+            width: 97%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: filter var(--transition-speed) ease;
+        }
+
+        .movie-card:hover img {
+            filter: brightness(0.7);
+        }
+
+        /* Overlay Text Content */
+        .movie-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 15px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95), rgba(0, 0, 0, 0));
+            color: #ffffff;
+            transform: translateY(100%);
+            transition: transform var(--transition-speed) ease;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .movie-card:hover .movie-info,
+        .movie-card:focus-visible .movie-info {
+            transform: translateY(0);
+        }
+
+        .movie-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .movie-badge {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            background-color: #e50914;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Search Input -->
+    <div class="search-container">
+        <input 
+            type="text" 
+            id="searchInput" 
+            class="search-input" 
+            placeholder="Որոնել ֆիլմ..." 
+            autocomplete="off"
+        >
+    </div>
+
+    <main class="movie-grid">
+
+
+        <a href="Hp1.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610474426_-.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Փիլիսոփայական քարը</h2>
+            </div>
+        </a>
+        <a href="Hp2.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610474861_-.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Գաղտնի սենյակը</h2>
+            </div>
+        </a>
+        <a href="Hp3.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610475341_harri-pvotery-yev-azkabani-bantarkyaly.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Ազկաբանի բանտարկյալը </h2>
+            </div>
+            <a href="Hp4.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610478896_gari-poter-hre-gavat.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Հրե գավաթը </h2>
+            </div>
+        </a>
+        <a href="Hp5.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610479278_pyunik.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Փյունիքի միաբանությունը</h2>
+            </div>
+        </a>
+        <a href="Hp6.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://films.bz/img-medium/uploads/posts/2021-01/1609781946_harryxarnatsingk4g5fj18df15hd65h6jfdhg.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Խառնածին արքայազնը</h2>
+            </div>
+        </a>
+        <a href="Hp7.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610479841_hari-poter-ev-mahvan-pargev.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Մահվան Պարգևները Մաս 1 </h2>
+            </div>
+        </a>
+        <a href="Hp8.html" class="movie-card" aria-label="Հարրի Փոթերը և Փիլիսոփայական քարը">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-01/1610479968_mahvan-pargev-2.jpg" alt="Հարրի Փոթեր 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարրի Փոթերը և Մահվան Պարգևները Մաս 2 </h2>
+            </div>
+        </a>
+        <a href="Sardmard1.html" class="movie-card" aria-label="Սարդ-Մարդ 1">
+            <img src="https://armmix.org/uploads/posts/2022-10/medium/zfhg.webp" alt="Սարդ-Մարդ 1" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սարդ-Մարդ</h2>
+            </div>
+        </a>
+
+        <a href="sardmard2.html" class="movie-card" aria-label="Սարդ-Մարդ 2">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPfrt95e6w6-qZI5J4Nxz1bwUzO4PqEL2cqlBe3cmqsw&s=10" alt="Սարդ-Մարդ 2" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սարդ-Մարդ 2</h2>
+            </div>
+        </a>
+
+        <a href="Sardmard3.html" class="movie-card" aria-label="Սարդ մարդ 3">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSj5CLYuVsNBNBiFOc3ZP6Vyj2eTsUCpgUVlfS8mew7tT140sC-DpJIBAlx&s=10" alt="Սարդ մարդ 3" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սարդ մարդ 3. թշնամու արտացոլանք</h2>
+            </div>
+        </a>
+
+        <a href="ZarSardmard.html" class="movie-card" aria-label="Զարմանալի Սարդ մարդը">
+            <img src="https://armmix.org/uploads/posts/2024-01/zarmanali-sard-mardy.webp" alt="Զարմանալի Սարդ մարդը" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Զարմանալի Սարդ մարդը</h2>
+            </div>
+        </a>
+        <a href="ZarSardmard2.html" class="movie-card" aria-label="Զարմանալի Սարդ մարդը">
+            <img src="https://merojax.am/media/k2/items/cache/0442a5a60f8da4eecc95bf0e25d8f432_M.jpg" alt="Զարմանալի Սարդ մարդը" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Զարմանալի Սարդ Մարդը 2․ Էլեկտրոյի վերածնունդը</h2>
+            </div>
+        </a>
+        <a href="Sardmardtunveradarj.html" class="movie-card" aria-label="Զարմանալի Սարդ մարդը">
+            <img src="https://hayertv.com/uploads/posts/2024-01/xfgj.jpg" alt="Զարմանալի Սարդ մարդը" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սարդ մարդը․ Վերադարձ տուն</h2>
+            </div>
+        </a>
+        <a href="Sardmarddunheru.html" class="movie-card" aria-label="Զարմանալի Սարդ մարդը">
+            <img src="https://hayertv.com/uploads/posts/2024-01/spidermanfarfromhome_9.jpg" alt="Զարմանալի Սարդ մարդը" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սարդ Մարդը․ Տանից հեռու</h2>
+            </div>
+        </a>
+        <a href="Sardmarddunchka.html" class="movie-card" aria-label="Զարմանալի Սարդ մարդը">
+            <img src="https://i.ibb.co/rfXcPBtk/images-2.jpg" alt="Զարմանալի Սարդ մարդը" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սարդ մարդը. Տունդարձի ճանապարհ չկա</h2>
+            </div>
+        </a>
+
+        <a href="karatetxa.html" class="movie-card" aria-label="Կարատե տղան">
+            <img src="https://armmix.org/uploads/posts/2025-04/cxfjg.webp" alt="Կարատե տղան" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարատե տղան</h2>
+            </div>
+        </a>
+        
+        <a href="karatetxal.html" class="movie-card" aria-label="Կարատե Տղան (Լեգենդը)">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTmAhHaTwSDrctfZDPDAI_ee9Y3oSH7CMDEWUdJWDXc-C3lA3VDT9671o&s=10" alt="Կարատե Տղան" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարատե Տղան․ Լեգենդը</h2>
+            </div>
+        </a>
+
+        <a href="jurdarajg.html" class="movie-card" aria-label="Յուրայի դարաշրջանի զբոսայգին">
+            <img src="https://hayertv.com/uploads/posts/2022-10/1666746162_cghk.jpg" alt="Յուրայի դարաշրջանի զբոսայգին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Յուրյան դարաշրջանի այգին</h2>
+            </div>
+        </a>
+        <a href="jurdarajg2.html" class="movie-card" aria-label="Յուրայի դարաշրջանի զբոսայգին">
+            <img src="https://armmix.org/uploads/posts/2022-10/1666746616_xfgh.webp" alt="Յուրայի դարաշրջանի զբոսայգին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Յուրյան դարաշրջանի այգին 2. Կորուսյալ Աշխարհը</h2>
+            </div>
+        </a>
+        <a href="jurdarajg3.html" class="movie-card" aria-label="Յուրայի դարաշրջանի զբոսայգին">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-03/1615485325_yurayi-darashrjani-zbosaygin-3.jpg" alt="Յուրայի դարաշրջանի զբոսայգին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Յուրյան դարաշրջանի այգին 3</h2>
+            </div>
+        </a>
+
+        <a href="Hachiko.html" class="movie-card" aria-label="Հաչիկո մի շան պատմություն">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3vUR4H9BBjaU8-jQY8WWsnqMIPuwExwI4M9SDtH9tGpusVtk_0s9NLD8&s=10" alt="Հաչիկո մի շան պատմություն" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հաչիկո մի շան պատմություն</h2>
+            </div>
+        </a>
+
+        <a href="arancalqerak.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2024-06/1717667299_aranc-argelakneri340.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Առանց արգելակների</h2>
+            </div>
+        </a>
+        <a href="ashxarishurj80.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://hayertv.com/uploads/posts/2022-06/jasai.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Աշխարհի շուրջ 80 օրվա ընթացքում</h2>
+            </div>
+        </a>
+        <a href="101shun.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://miropekino.com/uploads/posts/2026-08/69ac217dd3_1641190605_photo16411903101.jpeg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">101 դալմաթյան շներ</h2>
+            </div>
+        </a>
+        <a href="102shun.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ93spOQ-LpLubJ7W5jvyMRwKwSgMgTwp3n8JGQ_vA2R1huFpJCWjg3khU&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">102 դալմաթյան շներ</h2>
+            </div>
+        </a>
+        <a href="AshakertDikoblu.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKQxr3z9jOA_XCIbciCY2dVDyYTkVlp2IpfxORCmeo6A&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Աշակերտ Դյուկոբյուն</h2>
+            </div>
+        </a>
+        <a href="ArjakurdDikoblu.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://hayertv.com/uploads/posts/2022-07/cck.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Դյուկոբյուի արձակուրդը</h2>
+            </div>
+        </a>
+        <a href="SkubiDu.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMS8P8oDK64Wq1XbxtVA-gckCK80qeLUyDEBQFt_ONiKUFos01a4XvxXvc&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սկուբի Դու</h2>
+            </div>
+        </a>
+        <a href="Alisahrashqashxar.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRrCwc1BF0wzOh2UL4UpsiOGgpWYLKZuwPb992WXFhaFGVRDwBcCn53VVq&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Ալիսան հրաշքների աշխարհում</h2>
+            </div>
+        </a>
+        <a href="Alisahaliashxar.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQcgbB4nN8hu_TILiRR29ZqiPKKip9cl8Y9pCgBwPT7Si-xXqTLDMIbtxY&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Ալիսան հայելիների աշխարհում</h2>
+            </div>
+        </a>
+        <a href="Dimak.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLxXYLY5e1a35sEQEElzeu0QvGxusDFRjtEIbJBLhQS4j1coaP0mZDZlU&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Դիմակ</h2>
+            </div>
+        </a>
+        <a href="Jovahen.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTxrNhdbJnkD5xL2-vUJNRrI0IK6QEb4DYCbF1kIcFmg&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարիբյան ծովի ծովահենները</h2>
+            </div>
+        </a>
+        <a href="Jovahen2.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYvlSKk--c1fwcTGTY9_M8yD6SzyjLuTKZMW57g03Yg4tWjeRf7MpcM84&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարիբյան ծովի ծովահենները. Մեռյալի սնդուկը</h2>
+            </div>
+        </a>
+        <a href="Jovahen3.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://films.bz/img-medium/uploads/posts/2021-01/1609795361_karibyanasxarhiofdh15f15jf05hg50ffgh56dg.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարիբյան ծովի ծովահենները. Աշխարհի ծայրին</h2>
+            </div>
+        </a>
+        <a href="Jovahen4.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://films.bz/img-medium/uploads/posts/2021-01/1609795848_karibyanotardh7f18hndfas5s240f2sd.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարիբյան ծովի ծովահենները. Օտար ափերին</h2>
+            </div>
+        </a>
+        <a href="Jovahen5.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://films.bz/img-medium/uploads/posts/2022-03/1648401840_qwogfcg6yus55nuwekgujhe54wy.webp" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Կարիբյան ծովի ծովահենները. Մեռյալները հեքիաթներ չեն պատմում</h2>
+            </div>
+        </a>
+        <a href="Sevmard.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT7AfgZIYOKUTwlLU1cJ7KfbHU2KSo1sHRgB6ZJdOq8d-H_MhLAEVfNZk9P&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սևազգեստ մարդիկ</h2>
+            </div>
+        </a>
+        <a href="Sevmard2.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOLapt-_cyaTLlr6VqhTr7WnqGd42jOL-DivrQM9KtsvGRnbhE4rY-yoc&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սևազգեստ մարդիկ 2</h2>
+            </div>
+        </a>
+        <a href="Sevmard3.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgNRR7yUuiys4fW3Bw9QAdUcaR7JXXmI7UZXD-gze-TPgAaTupra8YDqxj&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սևազգեստ մարդիկ 3</h2>
+            </div>
+        </a>
+        <a href="Sevmard4.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1Bt07avK9H1sgzi16V95FGKfrsuTQbvgJ6Up3sB6zjUfdzduMC6snQr4&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Սևազգեստ մարդիկ 4</h2>
+            </div>
+        </a>
+        <a href="Harnotdevmanushakmatit.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://films.bz/img-medium/uploads/posts/2024-09/1725174976_haroldysdg274ds28gf5safa.webp" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Հարոլդը և մանուշակագույն մատիտը</h2>
+            </div>
+        </a>
+        <a href="Robosapien.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSaQOC2TKfHJqZWNsJtX-2HczvkxiJo7FkS4-_8QrWo0jTyFGE5z2piGSR&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Ռոբոսապիենը</h2>
+            </div>
+        </a>
+        <a href="KingKong.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_qyy5EqxeSu23XKuXoLyJweA3UDwYOPmzz6SViR923Fymcv7IsGbI3nQ&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Քինգ քոնգ</h2>
+            </div>
+        </a>
+        <a href="XMan.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTChNeL8Ns9a20vgzp87kVQvX3h6SQTJ3qLEgDQzA2x3iPHqoQl" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Իքս մարդիկ</h2>
+            </div>
+        </a>
+        <a href="XMan2.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBj6aOA0eXpWT0bcek3SCrq08e5lx3DojxcRbx8asFMhbjstTd6ac0p2A&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Իքս մարդիկ 2</h2>
+            </div>
+        </a>
+        <a href="XMan3.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGoU3z76WV0EAgBWov2rKrXUmfysFL2trgEQFT3fBmP5OSkMLnx82azZc&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Իքս մարդիկ․ Վերջին մարտը</h2>
+            </div>
+        </a>
+        <a href="XMan4.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2024-02/1708441975_iqs-mardy-4.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Իքս մարդիկ․ Ռասամախա</h2>
+            </div>
+        </a>
+        <a href="TomnUJerin.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2021-08/1628506979_tomn-u-jerin.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Թոմն ու Ջերին</h2>
+            </div>
+        </a>
+        <a href="taxi.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROpRcD-Mb6l7ecQRdOww2hfl-LQlVVqtdUdGMU8c6PYoHOmxZglSfECJyl&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տաքսի</h2>
+            </div>
+        </a>
+        <a href="taxi2.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpGy5Nxufv_rOhAZIoV9pMjVbopDqHf4FE8rrQ8saUj8A9EWPse7Td-4s&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տաքսի 2</h2>
+            </div>
+        </a>
+        <a href="taxi3.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPj6yigaIt1a1mzKKKsr-a9RPp9iKaF_8Bp1A9cFzi_M6BgRZYSrbjp-hi&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տաքսի 3</h2>
+            </div>
+        </a>
+        <a href="taxi4.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXFQLSiJ_ShVcifBRCcyoE7oLtc3kRfnYMQ-ZxtoXALm8JeK5-SRNedIvQ&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տաքսի 4</h2>
+            </div>
+        </a>
+        <a href="taxi5.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://armmix.org/uploads/posts/2022-07/chmn.webp" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տաքսի 5</h2>
+            </div>
+        </a>
+        <a href="mumia.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://armmix.org/uploads/posts/2022-11/medium/mumia.webp" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Մումիա</h2>
+            </div>
+        </a>
+        <a href="mumiareturns.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://hayertv.com/uploads/posts/2022-06/photo_2022-06-30_00-02-08.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Մումիան վերադառնում է</h2>
+            </div>
+        </a>
+        <a href="mumiaquest.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT1hJ2sGryQhM81OYTq5R46yG9KnmXHUJQh2YYidJYHXT8lcEvTnribBjo&s=10" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Մումիան. Վիշապ կայսեր դամբարանը</h2>
+            </div>
+        </a>
+        <a href="tanmenak.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2022-12/1671021663_tany-menak.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տանը մենակ</h2>
+            </div>
+        </a>
+        <a href="tanmenak2.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2022-11/1668694541_tany-menak-2.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տանը մենակ 2</h2>
+            </div>
+        </a>
+        <a href="tanmenak3.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2022-11/1668601200_tany-menak-3.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տանը մենակ 3</h2>
+            </div>
+        </a>
+        <a href="tanmenak4.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://amimg.intrdb.com/uploads/posts/2022-09/1662797125_tany-menak-4.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Ֆիլմ</span>
+                <h2 class="movie-title">Տանը մենակ 4</h2>
+            </div>
+        </a>
+        <a href="handonevrex.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://i.ibb.co/QFzVj8sy/images-4.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Սերիալ</span>
+                <h2 class="movie-title">Հադսոն և Ռեքս</h2>
+            </div>
+        </a>
+        <a href="taroninakdepqer.html" class="movie-card" aria-label="Առանց արգելակների">
+            <img src="https://i.ibb.co/ksRDyB1M/1674551233-tarorinak-depqer-340.jpg" alt="Առանց արգելակների" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Սերիալ</span>
+                <h2 class="movie-title">Տարօրինակ դեպքեր</h2>
+            </div>
+        </a>
+        <a href="TXAA.html" class="movie-card" aria-label="Տղայի խոսք. Արյուն ասֆալտին">
+            <img src="https://films.bz/img-medium/uploads/posts/2023-11/1700826806_txayixosqearyuinear7a87faf480a84f.webp" alt="Տղայի խոսք. Արյուն ասֆալտին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Սերիալ</span>
+                <h2 class="movie-title">Տղայի խոսք. Արյուն ասֆալտին</h2>
+            </div>
+        </a>
+        <a href="karxax.html" class="movie-card" aria-label="Տղայի խոսք. Արյուն ասֆալտին">
+            <img src="https://i.ibb.co/cS8XSWvP/165639141-93b193.jpg" alt="Տղայի խոսք. Արյուն ասֆալտին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Սերիալ</span>
+                <h2 class="movie-title">Կաղամար Խաղը</h2>
+            </div>
+        </a>
+        <a href="karxax2.html" class="movie-card" aria-label="Տղայի խոսք. Արյուն ասֆալտին">
+            <img src="https://i.ibb.co/8D56SCg5/800px-2.jpg" alt="Տղայի խոսք. Արյուն ասֆալտին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Սերիալ</span>
+                <h2 class="movie-title">Կաղամար Խաղը 2</h2>
+            </div>
+        </a>
+        <a href="karxax3.html" class="movie-card" aria-label="Տղայի խոսք. Արյուն ասֆալտին">
+            <img src="https://i.ibb.co/0ywbkD8h/MV5-BMWRl-Yzdh-Ym-Yt-N2-I1-NS00-ZDBl-LThk-YWYt-NTc0-Mj-M1-Zj-My-YWYw-Xk-Ey-Xk-Fqc-Gc-V1.jpg" alt="Տղայի խոսք. Արյուն ասֆալտին" loading="lazy">
+            <div class="movie-info">
+                <span class="movie-badge">Սերիալ</span>
+                <h2 class="movie-title">Կաղամար Խաղը 3</h2>
+            </div>
+        </a>
+        
+    </main>
+
+    <!-- JavaScript for Live Filtering -->
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const movieCards = document.querySelectorAll('.movie-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase().trim();
+
+            movieCards.forEach((card) => {
+                const title = card.querySelector('.movie-title').textContent.toLowerCase();
+                
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
